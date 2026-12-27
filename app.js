@@ -6,7 +6,7 @@ const letters = [
     "I hope this year brings you lots of happiness, success and beautiful memories.",
     "Pata nahi aane wala saal kaisa hoga, but I really wish to see you smiling throughout it.",
     "Apna khayal rakhna, apne dreams poore karna aur mujhe aise hi pareshan karte rehna.",
-    "I love you, mera bachcha. ❤️"
+    "I love you, mera bachcha hoga. ❤️"
   ]},
   { title: "Things I love about you", paragraphs: [
     "Meri motu,",
