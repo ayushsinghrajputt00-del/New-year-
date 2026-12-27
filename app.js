@@ -80,7 +80,7 @@ function renderLetters() {
 
 function renderGallery() {
   galleryGrid.innerHTML = Array.from({ length: 7 }, (_, index) => `
-    <div class="photo-slot" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2,-.7][index]}deg" aria-label="Reserved photo space ${index + 1}">
+    <div class="photo-slot" data-memory="${String(index + 1).padStart(2, "0")}" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2,-.7][index]}deg" aria-label="Reserved photo space ${index + 1}">
       <div class="photo-window"><span class="camera-mark" aria-hidden="true">＋</span></div>
       <span class="photo-placeholder-note">A little memory goes here</span>
     </div>
@@ -146,3 +146,14 @@ const cardObserver = new IntersectionObserver((entries, observer) => {
   });
 }, { threshold: 0.1 });
 document.querySelectorAll(".letter-card,.photo-slot").forEach((element) => cardObserver.observe(element));
+
+
+const openingScreen=document.getElementById("opening-screen");
+const openGiftButton=document.getElementById("open-gift");
+const siteAudio=document.getElementById("site-audio");
+openGiftButton.addEventListener("click",async()=>{
+ document.body.classList.add("is-open");
+ openingScreen.classList.add("is-leaving");
+ window.setTimeout(()=>openingScreen.remove(),950);
+ if(siteAudio&&siteAudio.src){try{await siteAudio.play();}catch(error){console.info("Browser blocked soundtrack autoplay.",error);}}
+});
