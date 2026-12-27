@@ -79,11 +79,20 @@ function renderLetters() {
 }
 
 function renderGallery() {
-  galleryGrid.innerHTML = Array.from({ length: 7 }, (_, index) => `
-    <div class="photo-slot" data-memory="${String(index + 1).padStart(2, "0")}" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2,-.7][index]}deg" aria-label="Reserved photo space ${index + 1}">
-      <div class="photo-window"><span class="camera-mark" aria-hidden="true">＋</span></div>
-      <span class="photo-placeholder-note">A little memory goes here</span>
-    </div>
+  const memories = [
+    { src: "/assets/memories/1000121042.webp", alt: "A close-up selfie together by the water", shape: "portrait" },
+    { src: "/assets/memories/1000121043.webp", alt: "A sunny little moment together", shape: "portrait" },
+    { src: "/assets/memories/1000121044.webp", alt: "Sitting close together on the grass", shape: "wide" },
+    { src: "/assets/memories/1000121045.webp", alt: "A candid selfie together", shape: "wide" },
+    { src: "/assets/memories/1000121046.webp", alt: "Standing together in the sunshine", shape: "portrait" },
+    { src: "/assets/memories/1000121047.webp", alt: "A happy market-day selfie", shape: "wide" }
+  ];
+  galleryGrid.innerHTML = memories.map((memory, index) => `
+    <button class="photo-slot photo-${memory.shape}" type="button" data-photo="${memory.src}" aria-label="Open memory ${index + 1}" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2][index]}deg">
+      <span class="photo-tape" aria-hidden="true"></span>
+      <span class="photo-window"><img src="${memory.src}" alt="${memory.alt}" loading="lazy"></span>
+      <span class="photo-index">${String(index + 1).padStart(2, "0")}</span>
+    </button>
   `).join("");
 }
 
@@ -148,12 +157,29 @@ const cardObserver = new IntersectionObserver((entries, observer) => {
 document.querySelectorAll(".letter-card,.photo-slot").forEach((element) => cardObserver.observe(element));
 
 
-const openingScreen=document.getElementById("opening-screen");
-const openGiftButton=document.getElementById("open-gift");
-const siteAudio=document.getElementById("site-audio");
-openGiftButton.addEventListener("click",async()=>{
- document.body.classList.add("is-open");
- openingScreen.classList.add("is-leaving");
- window.setTimeout(()=>openingScreen.remove(),950);
- if(siteAudio&&siteAudio.src){try{await siteAudio.play();}catch(error){console.info("Browser blocked soundtrack autoplay.",error);}}
+const openingScreen = document.getElementById("opening-screen");
+const openGiftButton = document.getElementById("open-gift");
+const siteAudio = document.getElementById("site-audio");
+openGiftButton.addEventListener("click", () => {
+  document.body.classList.add("is-open");
+  openingScreen.classList.add("is-leaving");
+  window.setTimeout(() => openingScreen.remove(), 950);
+  if (siteAudio) {
+    window.setTimeout(() => {
+      siteAudio.play().catch(error => console.info("Soundtrack playback was blocked by the browser.", error));
+    }, 1600);
+  }
 });
+
+const photoViewer = document.getElementById("photo-viewer");
+const viewerImage = document.getElementById("viewer-image");
+galleryGrid.addEventListener("click", event => {
+  const photo = event.target.closest("[data-photo]");
+  if (!photo) return;
+  viewerImage.src = photo.dataset.photo;
+  photoViewer.showModal();
+});
+photoViewer.addEventListener("click", event => {
+  if (event.target === photoViewer || event.target.closest(".viewer-close")) photoViewer.close();
+});
+photoViewer.addEventListener("close", () => { viewerImage.removeAttribute("src"); });
