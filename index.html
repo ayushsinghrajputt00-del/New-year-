@@ -15,7 +15,7 @@
 </head>
 <body>
   <div class="opening-screen" id="opening-screen" role="dialog" aria-modal="true" aria-label="Open your gift"><div class="opening-orbit orbit-one"></div><div class="opening-orbit orbit-two"></div><div class="opening-content"><span class="opening-kicker">A LITTLE SOMETHING, JUST FOR YOU</span><div class="gift-box" aria-hidden="true"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span><span class="gift-bow">♡</span></div><p class="opening-script">Meri Tanvi,</p><h1>There's a little<br><em>something for you.</em></h1><p class="opening-note">A few words, a few memories, and all my love.</p><button class="opening-button" id="open-gift" type="button">Open your little box <span>↗</span></button><span class="opening-foot">TAKE YOUR TIME · OPEN ONE BY ONE</span></div></div>
-  <audio id="site-audio" preload="auto"></audio>
+  <audio id="site-audio" preload="auto"><source src="/assets/sukoonology-instrumental.mp3" type="audio/mpeg"></audio>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="A Little Box of Us home"><span class="brand-mark">♡</span><span>A LITTLE BOX OF US</span></a>
@@ -105,6 +105,7 @@
     </div>
   </dialog>
 
+  <dialog id="photo-viewer" class="photo-viewer"><button class="viewer-close" type="button" aria-label="Close photo">×</button><img id="viewer-image" alt="A memory together"></dialog>
   <script src="/app.js" defer></script>
 </body>
 </html>
