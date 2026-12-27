@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <div class="opening-screen" id="opening-screen" role="dialog" aria-modal="true" aria-label="Open your gift"><div class="opening-orbit orbit-one"></div><div class="opening-orbit orbit-two"></div><div class="opening-content"><span class="opening-kicker">A LITTLE SOMETHING, JUST FOR YOU</span><div class="gift-box" aria-hidden="true"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span><span class="gift-bow">♡</span></div><p class="opening-script">Meri Tanvi,</p><h1>There's a little<br><em>something for you.</em></h1><p class="opening-note">A few words, a few memories, and all my love.</p><button class="opening-button" id="open-gift" type="button">Open your little box <span>↗</span></button><span class="opening-foot">TAKE YOUR TIME · OPEN ONE BY ONE</span></div></div>
+  <audio id="site-audio" preload="auto"></audio>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="A Little Box of Us home"><span class="brand-mark">♡</span><span>A LITTLE BOX OF US</span></a>
@@ -63,25 +65,6 @@
       <div class="hero-bottom-rule"><span>01</span><i></i><span>WITH ALL MY LOVE</span></div>
     </section>
 
-    <section class="music-section section-shell reveal" aria-labelledby="music-title">
-      <div class="music-copy">
-        <p class="eyebrow">A LITTLE SOUNDTRACK</p>
-        <h2 id="music-title">Press play.<br><em>Think of us.</em></h2>
-        <p>Some feelings sound a little better with a song.</p>
-        <span class="music-heart">♡</span>
-      </div>
-      <div class="spotify-frame">
-        <iframe
-          title="A song for us on Spotify"
-          src="https://open.spotify.com/embed/track/6vvmNrkVZuUHONengOhHRW?utm_source=generator&theme=0"
-          width="100%" height="152" frameborder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-        <p class="spotify-caption">Listen while you wander through our little corner. ♡</p>
-      </div>
-    </section>
-
     <section class="intro-band">
       <div class="intro-inner reveal"><span class="quote-mark">“</span><p>Some things are too small to be called moments,<br>but too special to ever be forgotten.</p><span class="intro-signature">— for my favourite person</span></div>
     </section>
@@ -94,8 +77,8 @@
 
     <section id="memories" class="memories-section">
       <div class="section-shell">
-        <div class="section-heading reveal"><p class="eyebrow">THE LITTLE THINGS WE KEEP</p><h2>A few moments,<br><em>a little bit of us.</em></h2><p>Seven little frames, waiting for the memories that belong here.</p></div>
-        <div id="gallery-grid" class="gallery-grid"></div>
+        <div class="section-heading reveal"><p class="eyebrow">THE LITTLE THINGS WE KEEP</p><h2>A few moments,<br><em>a little bit of us.</em></h2><p>Some moments deserve more than a place in a camera roll.</p></div>
+        <div class="gallery-album"><div class="album-spine" aria-hidden="true"></div><div id="gallery-grid" class="gallery-grid"></div><p class="album-footer">A collection of little things that mean a lot <span>♡</span></p></div>
         <div class="gallery-note reveal"><span>♡</span> Our memories, in no particular order. <span>♡</span></div>
       </div>
     </section>
