@@ -1,0 +1,148 @@
+
+const letters = [
+  { title: "Read this first", paragraphs: [
+    "Meri Tanvi,",
+    "Happy New Year, bachcha! ❤️",
+    "I hope this year brings you lots of happiness, success and beautiful memories.",
+    "Pata nahi aane wala saal kaisa hoga, but I really wish to see you smiling throughout it.",
+    "Apna khayal rakhna, apne dreams poore karna aur mujhe aise hi pareshan karte rehna.",
+    "I love you, mera bachcha. ❤️"
+  ]},
+  { title: "Things I love about you", paragraphs: [
+    "Meri motu,",
+    "Tumhari aankhein, tumhare baal, tumhari smile, tumhara golu-molu sa face toh hain hi aur woh bhi 😋, but I love so much more about you.",
+    "Tumhara mujhe samjhana, daantna, guide karna aur phir khud hi mujhe irritate karna.",
+    "Tum khud chahe kitni bhi pareshan ho, mere liye hamesha ek solution ready rakhti ho.",
+    "You're my favourite little Doraemon 😂❤️"
+  ]},
+  { title: "If I could give you anything", paragraphs: [
+    "Mera bachcha,",
+    "I wish you could see yourself through my eyes, just once.",
+    "Tumhe pata chale ki tum kitni pyaari ho aur kitni special ho.",
+    "Main chahta hoon tum apne saare dreams poore karo, khoob haso aur hamesha khush raho.",
+    "You deserve every little happiness in this world. ❤️"
+  ]},
+  { title: "Open when you miss me", paragraphs: [
+    "Kabhi-kabhi sochta hoon ki hum itna kam kyun mil paate hain.",
+    "I wish I could stop time whenever I'm with you. Tumhare saath kitna bhi time spend kar loon, it always feels less. Pata hi nahi chalta kab milne ka waqt khatam ho jaata hai.",
+    "Tumhare saath bitaye hue chhote-chhote moments bhi mere liye bahut special hain. Tumhara hug karna, kiss karna aur phir mujhe chedte rehna, sab yaad aata hai.",
+    "I just wish we had more time together, a little more of you and a little less goodbye.",
+    "Next time milenge toh ek extra tight hug meri taraf se 🫂"
+  ]},
+  { title: "Open when you doubt our future", paragraphs: [
+    "Mera bachcha,",
+    "Kabhi-kabhi darr lagta hai ki hum saath reh paayenge ya nahi, main successful ho paunga ya nahi.",
+    "But I don't want us to lose our beautiful present worrying about an uncertain future.",
+    "Main apni taraf se poori koshish karunga. Mujhe tumhare saath ek khoobsurat future banana hai.",
+    "Jab bhi doubt ho, mera haath thaam lena. We'll figure things out together.",
+    "Aur haan, tumhara ghuchduu kahin nahi jaa raha. ❤️",
+    "I really want us to make it, meri Tanvi."
+  ]},
+  { title: "Things I want to do with you", paragraphs: [
+    "Meri cutu,",
+    "Mujhe tumhare saath aur milna hai, ghoomna hai, kuch khana hai, tumhari bakbak sunni hai aur tumhe pareshan karna hai.",
+    "I want more of those simple little moments with you.",
+    "Aur haan, kabhi mujhe bhi tumhe chedne diya kar, har baar tum hi kyun jeetti ho? 😂",
+    "Can't wait to make more memories with you. ❤️"
+  ]},
+  { title: "One last thing", paragraphs: [
+    "Meri Tanvi,",
+    "Thank you for understanding me, supporting me aur zaroorat padne par mujhe daantne ke liye.",
+    "Tumhare saath main bahut kuch feel karta hoon jo shayad words mein explain nahi kar sakta.",
+    "I don't know what the future holds, but I know that I love you and I genuinely want to make it beautiful with you.",
+    "Tum meri motu, cutu, bachcha, darling sab kuch ho.",
+    "I love you, meri Tanvi. ❤️",
+    "Always your ghuchduu ❤️"
+  ]}
+];
+
+const letterGrid = document.getElementById("letter-grid");
+const galleryGrid = document.getElementById("gallery-grid");
+const dialog = document.getElementById("letter-dialog");
+const titleNode = document.getElementById("letter-title");
+const copyNode = document.getElementById("letter-copy");
+const countNode = document.getElementById("letter-count");
+const indexNode = document.getElementById("letter-index");
+const prevButton = document.getElementById("prev-letter");
+const nextButton = document.getElementById("next-letter");
+let activeLetter = 0;
+
+function renderLetters() {
+  letterGrid.innerHTML = letters.map((letter, index) => `
+    <button class="letter-card" type="button" data-letter="${index}" aria-label="Open letter ${index + 1}: ${letter.title}">
+      <span class="letter-number">LETTER ${String(index + 1).padStart(2, "0")}</span>
+      <span class="envelope-art" aria-hidden="true"><span class="envelope-flap"></span><span class="envelope-seal">♡</span></span>
+      <h3>${letter.title}</h3>
+      <span class="letter-open-hint">Open this letter ↗</span>
+    </button>
+  `).join("");
+}
+
+function renderGallery() {
+  galleryGrid.innerHTML = Array.from({ length: 7 }, (_, index) => `
+    <div class="photo-slot" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2,-.7][index]}deg" aria-label="Reserved photo space ${index + 1}">
+      <div class="photo-window"><span class="camera-mark" aria-hidden="true">＋</span></div>
+      <span class="photo-placeholder-note">A little memory goes here</span>
+    </div>
+  `).join("");
+}
+
+function showLetter(index) {
+  activeLetter = Math.max(0, Math.min(letters.length - 1, index));
+  const letter = letters[activeLetter];
+  countNode.textContent = `LETTER ${String(activeLetter + 1).padStart(2, "0")} OF 07`;
+  indexNode.textContent = `${activeLetter + 1} / 7`;
+  titleNode.textContent = letter.title;
+  copyNode.replaceChildren();
+  letter.paragraphs.forEach((paragraph) => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    copyNode.appendChild(p);
+  });
+  prevButton.disabled = activeLetter === 0;
+  nextButton.disabled = activeLetter === letters.length - 1;
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+letterGrid.addEventListener("click", (event) => {
+  const card = event.target.closest("[data-letter]");
+  if (card) showLetter(Number(card.dataset.letter));
+});
+document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+prevButton.addEventListener("click", () => showLetter(activeLetter - 1));
+nextButton.addEventListener("click", () => showLetter(activeLetter + 1));
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
+document.addEventListener("keydown", (event) => {
+  if (!dialog.open) return;
+  if (event.key === "ArrowLeft" && activeLetter > 0) showLetter(activeLetter - 1);
+  if (event.key === "ArrowRight" && activeLetter < letters.length - 1) showLetter(activeLetter + 1);
+});
+
+renderLetters();
+renderGallery();
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+const cardObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      entry.target.animate(
+        [{ opacity: 0, transform: "translateY(18px) scale(.98)" }, { opacity: 1, transform: "translateY(0) scale(1)" }],
+        { duration: 650, delay: Math.min(index * 55, 260), easing: "cubic-bezier(.2,.7,.2,1)", fill: "both" }
+      );
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll(".letter-card,.photo-slot").forEach((element) => cardObserver.observe(element));
