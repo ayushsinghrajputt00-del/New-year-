@@ -70,6 +70,9 @@ const indexNode = document.getElementById("letter-index");
 const prevButton = document.getElementById("prev-letter");
 const nextButton = document.getElementById("next-letter");
 let activeLetter = 0;
+const paperPage = document.querySelector(".paper-inner");
+let pageTurning = false;
+let touchStartX = 0;
 
 function renderLetters() {
   letterGrid.innerHTML = letters.map((letter, index) => `
@@ -105,8 +108,31 @@ function renderGallery() {
   `).join("");
 }
 
-function showLetter(index) {
-  activeLetter = Math.max(0, Math.min(letters.length - 1, index));
+function showLetter(index, direction = 0, animate = false) {
+  const nextIndex = Math.max(0, Math.min(letters.length - 1, index));
+  if (animate && nextIndex !== activeLetter) {
+    if (pageTurning) return;
+    pageTurning = true;
+    const outgoing = direction > 0 ? "page-turn-out-next" : "page-turn-out-prev";
+    const incoming = direction > 0 ? "page-turn-in-next" : "page-turn-in-prev";
+    paperPage.classList.add(outgoing);
+    window.setTimeout(() => {
+      paperPage.classList.remove(outgoing);
+      activeLetter = nextIndex;
+      renderActiveLetter();
+      paperPage.classList.add(incoming);
+      window.setTimeout(() => {
+        paperPage.classList.remove(incoming);
+        pageTurning = false;
+      }, 440);
+    }, 300);
+    return;
+  }
+  activeLetter = nextIndex;
+  renderActiveLetter();
+}
+
+function renderActiveLetter() {
   const letter = letters[activeLetter];
   countNode.textContent = `LETTER ${String(activeLetter + 1).padStart(2, "0")} OF 07`;
   indexNode.textContent = `${activeLetter + 1} / 7`;
@@ -136,15 +162,22 @@ letterGrid.addEventListener("click", (event) => {
   if (card) showLetter(Number(card.dataset.letter));
 });
 document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
-prevButton.addEventListener("click", () => showLetter(activeLetter - 1));
-nextButton.addEventListener("click", () => showLetter(activeLetter + 1));
+prevButton.addEventListener("click", () => showLetter(activeLetter - 1, -1, true));
+nextButton.addEventListener("click", () => showLetter(activeLetter + 1, 1, true));
+paperPage.addEventListener("touchstart", (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+paperPage.addEventListener("touchend", (event) => {
+  const delta = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(delta) < 55 || pageTurning) return;
+  if (delta < 0 && activeLetter < letters.length - 1) showLetter(activeLetter + 1, 1, true);
+  if (delta > 0 && activeLetter > 0) showLetter(activeLetter - 1, -1, true);
+}, { passive: true });
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 document.addEventListener("keydown", (event) => {
   if (!dialog.open) return;
-  if (event.key === "ArrowLeft" && activeLetter > 0) showLetter(activeLetter - 1);
-  if (event.key === "ArrowRight" && activeLetter < letters.length - 1) showLetter(activeLetter + 1);
+  if (event.key === "ArrowLeft" && activeLetter > 0) showLetter(activeLetter - 1, -1, true);
+  if (event.key === "ArrowRight" && activeLetter < letters.length - 1) showLetter(activeLetter + 1, 1, true);
 });
 
 renderLetters();
