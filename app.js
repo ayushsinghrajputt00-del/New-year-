@@ -105,6 +105,7 @@ function renderGallery() {
     <button class="photo-slot photo-${memory.shape}" type="button" data-photo="${memory.src}" aria-label="Open memory ${index + 1}" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2][index]}deg">
       <span class="photo-tape" aria-hidden="true"></span>
       <span class="photo-window"><img src="${memory.src}" alt="${memory.alt}" loading="lazy"></span>
+      <span class="photo-caption">${memory.alt}</span>
       <span class="photo-index">${String(index + 1).padStart(2, "0")}</span>
     </button>
   `).join("");
