@@ -6,7 +6,7 @@ const letters = [
     "I hope this year brings you lots of happiness, success and beautiful memories.",
     "Pata nahi aane wala saal kaisa hoga, but I really wish to see you smiling throughout it.",
     "Apna khayal rakhna, apne dreams poore karna aur mujhe aise hi pareshan karte rehna.",
-    "I love you, mera bachcha hoga. ❤️"
+    "I love you, mera bachcha. ❤️"
   ]},
   { title: "Things I love about you", paragraphs: [
     "Meri motu,",
@@ -110,6 +110,14 @@ function showLetter(index) {
   });
   prevButton.disabled = activeLetter === 0;
   nextButton.disabled = activeLetter === letters.length - 1;
+  const replyContext = document.getElementById("reply-context");
+  if (replyContext) replyContext.value = `Letter ${activeLetter + 1}: ${letter.title}`;
+  const replyPanel = document.getElementById("reply-form-wrap");
+  if (replyPanel) replyPanel.hidden = true;
+  const replyToggle = document.getElementById("reply-toggle");
+  if (replyToggle) replyToggle.setAttribute("aria-expanded", "false");
+  const replyStatus = document.getElementById("reply-status");
+  if (replyStatus) replyStatus.textContent = "";
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -164,11 +172,8 @@ openGiftButton.addEventListener("click", () => {
   document.body.classList.add("is-open");
   openingScreen.classList.add("is-leaving");
   window.setTimeout(() => openingScreen.remove(), 950);
-  if (siteAudio) {
-    window.setTimeout(() => {
-      siteAudio.play().catch(error => console.info("Soundtrack playback was blocked by the browser.", error));
-    }, 1600);
-  }
+  const spotifyFrame = document.getElementById("spotify-hidden-player");
+  if (spotifyFrame && !spotifyFrame.src) spotifyFrame.src = "https://open.spotify.com/embed/track/6vvmNrkVZuUHONengOhHRW?utm_source=generator&autoplay=1";
 });
 
 const photoViewer = document.getElementById("photo-viewer");
@@ -183,3 +188,64 @@ photoViewer.addEventListener("click", event => {
   if (event.target === photoViewer || event.target.closest(".viewer-close")) photoViewer.close();
 });
 photoViewer.addEventListener("close", () => { viewerImage.removeAttribute("src"); });
+
+
+/* Letter replies */
+const replyToggle = document.getElementById("reply-toggle");
+const replyWrap = document.getElementById("reply-form-wrap");
+const replyForm = document.getElementById("reply-form");
+if (replyToggle && replyWrap) {
+  replyToggle.addEventListener("click", () => {
+    replyWrap.hidden = !replyWrap.hidden;
+    replyToggle.setAttribute("aria-expanded", String(!replyWrap.hidden));
+    if (!replyWrap.hidden) document.getElementById("reply-message")?.focus();
+  });
+}
+if (replyForm) {
+  replyForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const sendButton = document.getElementById("reply-send");
+    const status = document.getElementById("reply-status");
+    const formData = new FormData(replyForm);
+    const payload = Object.fromEntries(formData.entries());
+    if (!String(payload.message || "").trim()) {
+      status.textContent = "Write a little something before sending. ♡";
+      return;
+    }
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending…";
+    status.textContent = "";
+    try {
+      const response = await fetch("/api/reply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Could not send your reply.");
+      replyForm.reset();
+      status.textContent = "Your little note has been sent. ❤️";
+      replyWrap.hidden = true;
+      replyToggle.setAttribute("aria-expanded", "false");
+    } catch (error) {
+      status.textContent = "Your reply couldn't be sent just now. Please try again in a little while.";
+      console.error("Reply submission failed:", error);
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = "Send my reply";
+    }
+  });
+}
+
+/* Graceful photo placeholders when personal image files are not present yet. */
+galleryGrid.querySelectorAll(".photo-window img").forEach((img) => {
+  img.addEventListener("error", () => {
+    const windowNode = img.closest(".photo-window");
+    if (!windowNode) return;
+    img.remove();
+    const placeholder = document.createElement("span");
+    placeholder.className = "photo-placeholder-note";
+    placeholder.textContent = "a little memory ♡";
+    windowNode.appendChild(placeholder);
+  }, { once: true });
+});
