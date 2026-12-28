@@ -121,26 +121,37 @@ function showLetter(index, direction = 0, animate = false) {
     prevButton.disabled = true;
     nextButton.disabled = true;
 
-    const turnClass = direction > 0 ? "page-turn-next" : "page-turn-prev";
-    paperPage.classList.remove("page-turn-next", "page-turn-prev");
-    void paperPage.offsetWidth;
-    paperPage.classList.add(turnClass);
+    // Keep the current page as a real top sheet while the next letter is
+    // already rendered underneath it. This prevents the mid-flip text swap.
+    const oldHeight = paperPage.getBoundingClientRect().height;
+    const turningSheet = paperPage.cloneNode(true);
+    turningSheet.classList.add("page-turn-sheet", direction > 0 ? "turn-next" : "turn-prev");
+    turningSheet.removeAttribute("id");
+    turningSheet.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+    turningSheet.setAttribute("aria-hidden", "true");
+    turningSheet.inert = true;
 
-    // Swap the letter while the sheet is edge-on, then let the new page settle.
-    window.setTimeout(() => {
-      activeLetter = nextIndex;
-      renderActiveLetter();
-      paperPage.classList.add("page-turn-arrive");
-    }, 340);
+    activeLetter = nextIndex;
+    renderActiveLetter();
+    const newHeight = paperPage.getBoundingClientRect().height;
+    paperPage.style.minHeight = `${Math.max(oldHeight, newHeight)}px`;
+    turningSheet.style.height = `${Math.max(oldHeight, newHeight)}px`;
+    paperPage.appendChild(turningSheet);
+    dialog.scrollTop = 0;
 
-    window.setTimeout(() => {
-      paperPage.classList.remove("page-turn-next", "page-turn-prev", "page-turn-arrive");
+    const finishTurn = () => {
+      turningSheet.remove();
+      paperPage.style.minHeight = "";
       pageTurning = false;
       dialog.classList.remove("is-page-turning");
       dialog.removeAttribute("aria-busy");
       prevButton.disabled = activeLetter === 0;
       nextButton.disabled = activeLetter === letters.length - 1;
-    }, 680);
+    };
+    turningSheet.addEventListener("animationend", finishTurn, { once: true });
+    window.setTimeout(() => {
+      if (pageTurning && turningSheet.isConnected) finishTurn();
+    }, 900);
     return;
   }
   activeLetter = nextIndex;
