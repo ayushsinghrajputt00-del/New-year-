@@ -89,7 +89,12 @@ function renderGallery() {
     { src: "/assets/memories/1000121044.webp", alt: "Sitting close together on the grass", shape: "wide" },
     { src: "/assets/memories/1000121045.webp", alt: "A candid selfie together", shape: "wide" },
     { src: "/assets/memories/1000121046.webp", alt: "Standing together in the sunshine", shape: "portrait" },
-    { src: "/assets/memories/1000121047.webp", alt: "A happy market-day selfie", shape: "wide" }
+    { src: "/assets/memories/1000121047.webp", alt: "A happy market-day selfie", shape: "wide" },
+    { src: "/assets/memories/Snapchat-1859313234.jpg", alt: "Another little memory together", shape: "portrait" },
+    { src: "/assets/memories/Snapchat-416010086 (1).jpg", alt: "A saved moment together", shape: "wide" },
+    { src: "/assets/memories/Snapchat-537170243.jpg", alt: "One more favourite memory", shape: "portrait" },
+    { src: "/assets/memories/Snapchat-7707771.jpg", alt: "A moment worth keeping", shape: "portrait" },
+    { src: "/assets/memories/snap_1707587909727.jpeg", alt: "A little memory to keep close", shape: "wide" }
   ];
   galleryGrid.innerHTML = memories.map((memory, index) => `
     <button class="photo-slot photo-${memory.shape}" type="button" data-photo="${memory.src}" aria-label="Open memory ${index + 1}" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2][index]}deg">
