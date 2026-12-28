@@ -120,24 +120,27 @@ function showLetter(index, direction = 0, animate = false) {
     dialog.setAttribute("aria-busy", "true");
     prevButton.disabled = true;
     nextButton.disabled = true;
-    const outgoing = direction > 0 ? "page-turn-out-next" : "page-turn-out-prev";
-    const incoming = direction > 0 ? "page-turn-in-next" : "page-turn-in-prev";
-    paperPage.classList.add(outgoing);
+
+    const turnClass = direction > 0 ? "page-turn-next" : "page-turn-prev";
+    paperPage.classList.remove("page-turn-next", "page-turn-prev");
+    void paperPage.offsetWidth;
+    paperPage.classList.add(turnClass);
+
+    // Swap the letter while the sheet is edge-on, then let the new page settle.
     window.setTimeout(() => {
-      paperPage.classList.remove(outgoing);
       activeLetter = nextIndex;
       renderActiveLetter();
-      dialog.setAttribute("aria-busy", "true");
-      paperPage.classList.add(incoming);
-      window.setTimeout(() => {
-        paperPage.classList.remove(incoming);
-        pageTurning = false;
-        dialog.classList.remove("is-page-turning");
-        dialog.removeAttribute("aria-busy");
-        prevButton.disabled = activeLetter === 0;
-        nextButton.disabled = activeLetter === letters.length - 1;
-      }, PAGE_IN_MS);
-    }, PAGE_OUT_MS);
+      paperPage.classList.add("page-turn-arrive");
+    }, 300);
+
+    window.setTimeout(() => {
+      paperPage.classList.remove("page-turn-next", "page-turn-prev", "page-turn-arrive");
+      pageTurning = false;
+      dialog.classList.remove("is-page-turning");
+      dialog.removeAttribute("aria-busy");
+      prevButton.disabled = activeLetter === 0;
+      nextButton.disabled = activeLetter === letters.length - 1;
+    }, 680);
     return;
   }
   activeLetter = nextIndex;
