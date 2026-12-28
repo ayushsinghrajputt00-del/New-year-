@@ -216,7 +216,6 @@ const cardObserver = new IntersectionObserver((entries, observer) => {
   });
 }, { threshold: 0.1 });
 document.querySelectorAll(".letter-card,.photo-slot").forEach((element) => cardObserver.observe(element));
-refreshGalleryPhotos();
 const photoRevealObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
