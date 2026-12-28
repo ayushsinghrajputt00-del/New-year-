@@ -413,3 +413,34 @@ body:not(.is-open){overflow:hidden}body:not(.is-open) .site-header,body:not(.is-
 .photo-slot .photo-caption{display:block;margin:13px 2px 0;min-height:2.6em;color:#806963;font:italic 15px/1.35 var(--script);text-align:center;overflow-wrap:anywhere}
 .photo-slot .photo-index{display:block;margin-top:8px}
 @media(max-width:600px){.photo-slot .photo-caption{font-size:13px;min-height:2.7em;margin-top:10px}}
+
+
+/* Real single-sheet flip: fold to the spine, swap at edge-on, unfold the next sheet. */
+.letter-dialog{perspective:1800px;perspective-origin:50% 50%}
+.paper-inner{transform-style:preserve-3d;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,filter}
+.paper-inner.page-turn-next{transform-origin:left center;animation:singlePageFlipNext .68s cubic-bezier(.62,.02,.34,1) both}
+.paper-inner.page-turn-prev{transform-origin:right center;animation:singlePageFlipPrev .68s cubic-bezier(.62,.02,.34,1) both}
+.paper-inner.page-turn-arrive{filter:brightness(1)}
+.paper-inner.page-turn-next:after,.paper-inner.page-turn-prev:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:1;background:linear-gradient(90deg,rgba(74,48,40,.22),transparent 22%,transparent 78%,rgba(74,48,40,.12))}
+@keyframes singlePageFlipNext{
+  0%{transform:rotateY(0deg) translateZ(0);filter:brightness(1)}
+  42%{transform:rotateY(-78deg) translateZ(2px);filter:brightness(.78)}
+  50%{transform:rotateY(-90deg) translateZ(3px);filter:brightness(.7)}
+  58%{transform:rotateY(-78deg) translateZ(2px);filter:brightness(.82)}
+  100%{transform:rotateY(0deg) translateZ(0);filter:brightness(1)}
+}
+@keyframes singlePageFlipPrev{
+  0%{transform:rotateY(0deg) translateZ(0);filter:brightness(1)}
+  42%{transform:rotateY(78deg) translateZ(2px);filter:brightness(.78)}
+  50%{transform:rotateY(90deg) translateZ(3px);filter:brightness(.7)}
+  58%{transform:rotateY(78deg) translateZ(2px);filter:brightness(.82)}
+  100%{transform:rotateY(0deg) translateZ(0);filter:brightness(1)}
+}
+@media(max-width:600px){
+  .letter-dialog{perspective:1200px}
+  .paper-inner.page-turn-next{transform-origin:left center}
+  .paper-inner.page-turn-prev{transform-origin:right center}
+}
+@media(prefers-reduced-motion:reduce){
+  .paper-inner.page-turn-next,.paper-inner.page-turn-prev{animation:none!important}
+}
