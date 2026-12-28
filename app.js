@@ -131,7 +131,7 @@ function showLetter(index, direction = 0, animate = false) {
       activeLetter = nextIndex;
       renderActiveLetter();
       paperPage.classList.add("page-turn-arrive");
-    }, 300);
+    }, 340);
 
     window.setTimeout(() => {
       paperPage.classList.remove("page-turn-next", "page-turn-prev", "page-turn-arrive");
