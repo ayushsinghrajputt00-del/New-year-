@@ -63,3 +63,5 @@ body:not(.is-open){overflow:hidden}body:not(.is-open) .site-header,body:not(.is-
 .photo-slot.is-placeholder:hover{transform:rotate(var(--tilt));box-shadow:0 9px 25px #71564a14}
 @keyframes replyReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.reply-area{margin-top:23px;padding-top:17px}.reply-form-wrap{padding-top:15px}.photo-window,.photo-window img,.photo-placeholder-note{min-height:160px}}
+
+.gift-open-button{border:0;padding:0;cursor:pointer;appearance:none;-webkit-appearance:none;outline-offset:12px}.gift-open-button:focus-visible{outline:2px solid #9d6269}.gift-open-button:hover{filter:brightness(1.04)}
