@@ -73,6 +73,8 @@ let activeLetter = 0;
 const paperPage = document.querySelector(".paper-inner");
 let pageTurning = false;
 let touchStartX = 0;
+const PAGE_OUT_MS = 280;
+const PAGE_IN_MS = 420;
 
 function renderLetters() {
   letterGrid.innerHTML = letters.map((letter, index) => `
@@ -113,6 +115,10 @@ function showLetter(index, direction = 0, animate = false) {
   if (animate && nextIndex !== activeLetter) {
     if (pageTurning) return;
     pageTurning = true;
+    dialog.classList.add("is-page-turning");
+    dialog.setAttribute("aria-busy", "true");
+    prevButton.disabled = true;
+    nextButton.disabled = true;
     const outgoing = direction > 0 ? "page-turn-out-next" : "page-turn-out-prev";
     const incoming = direction > 0 ? "page-turn-in-next" : "page-turn-in-prev";
     paperPage.classList.add(outgoing);
@@ -120,12 +126,17 @@ function showLetter(index, direction = 0, animate = false) {
       paperPage.classList.remove(outgoing);
       activeLetter = nextIndex;
       renderActiveLetter();
+      dialog.setAttribute("aria-busy", "true");
       paperPage.classList.add(incoming);
       window.setTimeout(() => {
         paperPage.classList.remove(incoming);
         pageTurning = false;
-      }, 440);
-    }, 300);
+        dialog.classList.remove("is-page-turning");
+        dialog.removeAttribute("aria-busy");
+        prevButton.disabled = activeLetter === 0;
+        nextButton.disabled = activeLetter === letters.length - 1;
+      }, PAGE_IN_MS);
+    }, PAGE_OUT_MS);
     return;
   }
   activeLetter = nextIndex;
@@ -205,6 +216,18 @@ const cardObserver = new IntersectionObserver((entries, observer) => {
   });
 }, { threshold: 0.1 });
 document.querySelectorAll(".letter-card,.photo-slot").forEach((element) => cardObserver.observe(element));
+refreshGalleryPhotos();
+const photoRevealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("photo-revealed");
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.16 });
+document.querySelectorAll(".photo-slot").forEach((element, index) => {
+  element.style.setProperty("--reveal-delay", `${(index % 4) * 85}ms`);
+  photoRevealObserver.observe(element);
+});
 
 
 const openingScreen = document.getElementById("opening-screen");
@@ -225,16 +248,51 @@ openGiftButton.addEventListener("click", () => {
 
 const photoViewer = document.getElementById("photo-viewer");
 const viewerImage = document.getElementById("viewer-image");
+const viewerCaption = document.getElementById("viewer-caption");
+const viewerCount = document.getElementById("viewer-count");
+const viewerPrev = document.getElementById("viewer-prev");
+const viewerNext = document.getElementById("viewer-next");
+let activePhoto = 0;
+let galleryPhotos = [];
+
+function refreshGalleryPhotos() {
+  galleryPhotos = [...galleryGrid.querySelectorAll("[data-photo]")];
+}
+function showPhoto(index, direction = 1) {
+  if (!galleryPhotos.length) refreshGalleryPhotos();
+  activePhoto = (index + galleryPhotos.length) % galleryPhotos.length;
+  const card = galleryPhotos[activePhoto];
+  const image = card.querySelector("img");
+  viewerImage.classList.remove("photo-arrive-next", "photo-arrive-prev");
+  void viewerImage.offsetWidth;
+  viewerImage.src = card.dataset.photo;
+  viewerImage.alt = image?.alt || `Memory ${activePhoto + 1}`;
+  viewerCaption.textContent = image?.alt || "A little memory together";
+  viewerCount.textContent = `${String(activePhoto + 1).padStart(2, "0")} / ${String(galleryPhotos.length).padStart(2, "0")}`;
+  viewerImage.classList.add(direction > 0 ? "photo-arrive-next" : "photo-arrive-prev");
+  viewerPrev.disabled = galleryPhotos.length < 2;
+  viewerNext.disabled = galleryPhotos.length < 2;
+}
 galleryGrid.addEventListener("click", event => {
   const photo = event.target.closest("[data-photo]");
   if (!photo) return;
-  viewerImage.src = photo.dataset.photo;
+  refreshGalleryPhotos();
+  showPhoto(galleryPhotos.indexOf(photo), 1);
   photoViewer.showModal();
 });
+viewerPrev.addEventListener("click", () => showPhoto(activePhoto - 1, -1));
+viewerNext.addEventListener("click", () => showPhoto(activePhoto + 1, 1));
 photoViewer.addEventListener("click", event => {
   if (event.target === photoViewer || event.target.closest(".viewer-close")) photoViewer.close();
 });
-photoViewer.addEventListener("close", () => { viewerImage.removeAttribute("src"); });
+photoViewer.addEventListener("close", () => {
+  viewerImage.removeAttribute("src");
+  viewerImage.classList.remove("photo-arrive-next", "photo-arrive-prev");
+});
+photoViewer.addEventListener("keydown", event => {
+  if (event.key === "ArrowRight") { event.preventDefault(); showPhoto(activePhoto + 1, 1); }
+  if (event.key === "ArrowLeft") { event.preventDefault(); showPhoto(activePhoto - 1, -1); }
+});
 
 
 /* Letter replies */
