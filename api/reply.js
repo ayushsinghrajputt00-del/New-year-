@@ -11,14 +11,14 @@ export default async function handler(req, res) {
   if (!cleanMessage || !cleanLetter) {
     return res.status(400).json({ success: false, message: "A letter and reply are required." });
   }
-  const destination = process.env.REPLY_TO_EMAIL;
+  const destination = process.env.REPLY_FORM_TOKEN;
   if (!destination) {
     return res.status(503).json({ success: false, message: "Reply delivery is not configured." });
   }
   try {
     const upstream = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(destination)}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      headers: { "Content-Type": "application/json", "Accept": "application/json", "Origin": "https://little-box-of-us-github.vercel.app", "Referer": "https://little-box-of-us-github.vercel.app/" },
       body: JSON.stringify({
         name: cleanName,
         email: "website-reply@little-box-of-us.vercel.app",
