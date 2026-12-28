@@ -65,3 +65,85 @@ body:not(.is-open){overflow:hidden}body:not(.is-open) .site-header,body:not(.is-
 @media(max-width:600px){.reply-area{margin-top:23px;padding-top:17px}.reply-form-wrap{padding-top:15px}.photo-window,.photo-window img,.photo-placeholder-note{min-height:160px}}
 
 .gift-open-button{border:0;padding:0;cursor:pointer;appearance:none;-webkit-appearance:none;outline-offset:12px}.gift-open-button:focus-visible{outline:2px solid #9d6269}.gift-open-button:hover{filter:brightness(1.04)}
+
+
+/* Personalised opening keepsake for Tanvi */
+.opening-screen{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,252,247,.98) 0%,rgba(250,242,234,.96) 43%,rgba(235,219,208,.98) 100%),
+    var(--paper);
+}
+.opening-screen:before{
+  content:"";position:absolute;inset:clamp(13px,2.2vw,30px);
+  border:1px solid rgba(173,126,122,.34);pointer-events:none;
+}
+.opening-screen:after{
+  content:"";position:absolute;inset:clamp(20px,2.9vw,39px);
+  border:1px solid rgba(173,126,122,.14);pointer-events:none;
+}
+.opening-frame{position:absolute;inset:clamp(26px,4vw,58px);pointer-events:none;opacity:.55}
+.opening-frame:before,.opening-frame:after{
+  content:"❧";position:absolute;color:#bd8b85;font-family:var(--serif);font-size:clamp(35px,5vw,58px);line-height:1
+}
+.opening-frame:before{top:0;left:0;transform:rotate(-35deg)}
+.opening-frame:after{right:0;bottom:0;transform:rotate(145deg)}
+.opening-content{
+  width:min(620px,calc(100% - 52px));padding:34px 18px 30px;
+  animation:openingArrive 1s cubic-bezier(.2,.8,.2,1) both;
+}
+.opening-kicker{font-size:9px;letter-spacing:.27em;color:#a66d73}
+.opening-script{font-size:clamp(29px,4vw,39px);margin:24px 0 5px}
+.opening-content h1{
+  font-size:clamp(48px,7.1vw,76px);line-height:1.04;
+  margin:0;color:#594441;letter-spacing:-.045em
+}
+.opening-content h1 em{color:#a85f68}
+.opening-note{
+  margin:17px 0 0;font-family:var(--serif);font-size:clamp(14px,1.8vw,17px);
+  color:#987e75;letter-spacing:.015em
+}
+.gift-open-button{
+  display:block;width:124px;height:91px;margin:52px auto 31px;
+  border:0;padding:0;appearance:none;-webkit-appearance:none;
+  cursor:pointer;outline-offset:12px;
+  box-shadow:0 22px 35px #8d5d5b30,0 0 0 13px rgba(255,255,255,.34);
+  transition:filter .3s,box-shadow .3s;
+}
+.gift-open-button .gift-lid{width:142px;left:-9px;height:21px}
+.gift-open-button .gift-ribbon-v{left:53px;width:19px}
+.gift-open-button .gift-ribbon-h{top:34px;height:14px}
+.gift-open-button .gift-bow{left:44px}
+.gift-open-button:hover{filter:brightness(1.07);box-shadow:0 26px 42px #8d5d5b3a,0 0 0 17px rgba(255,255,255,.48)}
+.gift-open-button:focus-visible{outline:2px solid #9d6269}
+.opening-foot{
+  margin:0;font-size:9px;letter-spacing:.24em;color:#a17d76;font-weight:700
+}
+.opening-foot span{padding-left:7px;color:#b7747a;font-size:13px}
+.opening-signoff{
+  margin:24px 0 0;font-family:var(--script);font-size:23px;color:#a47b78
+}
+.opening-signoff strong{font-weight:400;color:#85555c}
+.opening-spark{
+  position:absolute;z-index:1;color:#bd8988;pointer-events:none;
+  animation:openingDrift 5s ease-in-out infinite
+}
+.spark-one{top:22%;left:22%;font-size:25px}
+.spark-two{top:29%;right:23%;font-size:24px;animation-delay:1.1s}
+.spark-three{bottom:24%;left:25%;font-size:23px;animation-delay:2s}
+.spark-four{bottom:27%;right:22%;font-size:27px;animation-delay:.6s}
+@keyframes openingArrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes openingDrift{0%,100%{transform:translateY(0) rotate(-8deg);opacity:.55}50%{transform:translateY(-12px) rotate(9deg);opacity:1}}
+@media(max-width:600px){
+  .opening-content{padding:28px 10px}
+  .opening-kicker{font-size:8px;letter-spacing:.19em}
+  .opening-script{margin-top:22px}
+  .opening-content h1{font-size:clamp(45px,12vw,61px)}
+  .opening-note{max-width:290px;margin:15px auto 0;line-height:1.6}
+  .gift-open-button{margin:43px auto 28px;transform:scale(.94)}
+  .opening-spark.spark-one{left:11%;top:24%}
+  .opening-spark.spark-two{right:10%;top:31%}
+  .opening-spark.spark-three{left:12%;bottom:20%}
+  .opening-spark.spark-four{right:11%;bottom:23%}
+  .opening-frame{inset:25px}
+}
+@media(prefers-reduced-motion:reduce){.opening-content,.opening-spark,.gift-open-button{animation:none!important}}
