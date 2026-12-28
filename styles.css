@@ -407,3 +407,9 @@ body:not(.is-open){overflow:hidden}body:not(.is-open) .site-header,body:not(.is-
   .photo-slot,.photo-slot .photo-window img{transition:none!important}
   .photo-viewer[open],.photo-arrive-next,.photo-arrive-prev{animation:none!important}
 }
+
+
+/* Captions stay visible beneath each print in the album grid. */
+.photo-slot .photo-caption{display:block;margin:13px 2px 0;min-height:2.6em;color:#806963;font:italic 15px/1.35 var(--script);text-align:center;overflow-wrap:anywhere}
+.photo-slot .photo-index{display:block;margin-top:8px}
+@media(max-width:600px){.photo-slot .photo-caption{font-size:13px;min-height:2.7em;margin-top:10px}}
