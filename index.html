@@ -15,7 +15,7 @@
 </head>
 <body>
   <div class="opening-screen" id="opening-screen" role="dialog" aria-modal="true" aria-label="Open your gift"><div class="opening-orbit orbit-one"></div><div class="opening-orbit orbit-two"></div><div class="opening-content"><span class="opening-kicker">A LITTLE SOMETHING, JUST FOR YOU</span><div class="gift-box" aria-hidden="true"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span><span class="gift-bow">♡</span></div><p class="opening-script">Meri Tanvi,</p><h1>There's a little<br><em>something for you.</em></h1><p class="opening-note">A few words, a few memories, and all my love.</p><button class="opening-button" id="open-gift" type="button">Open your little box <span>↗</span></button><span class="opening-foot">TAKE YOUR TIME · OPEN ONE BY ONE</span></div></div>
-  <audio id="site-audio" preload="auto"><source src="/assets/sukoonology-instrumental.mp3" type="audio/mpeg"></audio>
+  <iframe id="spotify-hidden-player" title="Our song" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:-10px;bottom:-10px" src=""></iframe>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="A Little Box of Us home"><span class="brand-mark">♡</span><span>A LITTLE BOX OF US</span></a>
@@ -100,6 +100,7 @@
       <div class="paper-top"><span id="letter-count" class="eyebrow">LETTER 01 OF 07</span><span class="paper-heart">♡</span></div>
       <h2 id="letter-title"></h2><div class="paper-divider"></div>
       <div id="letter-copy" class="letter-copy"></div>
+      <div class="reply-area"><button class="reply-toggle" id="reply-toggle" type="button" aria-expanded="false">Reply to this letter <span>↗</span></button><div id="reply-form-wrap" class="reply-form-wrap" hidden><form id="reply-form"><input type="hidden" name="letter" id="reply-context"><label for="reply-name">Your name</label><input id="reply-name" name="name" type="text" maxlength="60" placeholder="Tanvi" autocomplete="name"><label for="reply-message">Your reply</label><textarea id="reply-message" name="message" rows="4" maxlength="3000" placeholder="Write whatever is on your mind…"></textarea><input class="reply-honeypot" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="reply-send" class="reply-send" type="submit">Send my reply</button><p id="reply-status" class="reply-status" role="status" aria-live="polite"></p></form></div></div>
       <div class="paper-flourish">— ♡ —</div>
       <div class="letter-pagination"><button id="prev-letter" type="button">← Previous</button><span id="letter-index">1 / 7</span><button id="next-letter" type="button">Next →</button></div>
     </div>
