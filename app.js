@@ -89,17 +89,17 @@ function renderLetters() {
 
 function renderGallery() {
   const memories = [
-    { src: "/assets/memories/1000121042.webp", alt: "Meri favourite jagah: tum.", shape: "portrait" },
-    { src: "/assets/memories/1000121043.webp", alt: "Tumse pyaari dhoop nahi.", shape: "portrait" },
-    { src: "/assets/memories/1000121044.webp", alt: "Bas tum aur main.", shape: "wide" },
-    { src: "/assets/memories/1000121045.webp", alt: "Har yaad mein tum.", shape: "wide" },
-    { src: "/assets/memories/1000121046.webp", alt: "Ek photo, hazaar smiles.", shape: "portrait" },
-    { src: "/assets/memories/1000121047.webp", alt: "Chhoti outing, badi yaad.", shape: "wide" },
-    { src: "/assets/memories/Snapchat-1859313234.jpg", alt: "Dil ke kareeb ek pal.", shape: "portrait" },
-    { src: "/assets/memories/Snapchat-416010086 (1).jpg", alt: "Kaash yeh pal laut aaye.", shape: "wide" },
-    { src: "/assets/memories/Snapchat-537170243.jpg", alt: "Tum ho, toh sab khaas.", shape: "portrait" },
-    { src: "/assets/memories/Snapchat-7707771.jpg", alt: "Is pal ko sambhaalna hai.", shape: "portrait" },
-    { src: "/assets/memories/snap_1707587909727.jpeg", alt: "Aise hi saath rehna.", shape: "wide" }
+    { src: "/assets/memories/1000121042.webp", alt: "One for the books", shape: "portrait" },
+    { src: "/assets/memories/1000121043.webp", alt: "Our kind of day", shape: "portrait" },
+    { src: "/assets/memories/1000121044.webp", alt: "Caught in a moment", shape: "wide" },
+    { src: "/assets/memories/1000121045.webp", alt: "The usual us", shape: "wide" },
+    { src: "/assets/memories/1000121046.webp", alt: "Somewhere with you", shape: "portrait" },
+    { src: "/assets/memories/1000121047.webp", alt: "A random Tuesday", shape: "wide" },
+    { src: "/assets/memories/Snapchat-1859313234.jpg", alt: "Still my favourite", shape: "portrait" },
+    { src: "/assets/memories/Snapchat-416010086 (1).jpg", alt: "In our little world", shape: "wide" },
+    { src: "/assets/memories/Snapchat-537170243.jpg", alt: "Just like that", shape: "portrait" },
+    { src: "/assets/memories/Snapchat-7707771.jpg", alt: "Worth keeping", shape: "portrait" },
+    { src: "/assets/memories/snap_1707587909727.jpeg", alt: "A day to remember", shape: "wide" }
   ];
   galleryGrid.innerHTML = memories.map((memory, index) => `
     <button class="photo-slot photo-${memory.shape}" type="button" data-photo="${memory.src}" aria-label="Open memory ${index + 1}" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2][index]}deg">
