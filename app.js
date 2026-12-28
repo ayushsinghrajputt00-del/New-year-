@@ -242,6 +242,9 @@ galleryGrid.querySelectorAll(".photo-window img").forEach((img) => {
   img.addEventListener("error", () => {
     const windowNode = img.closest(".photo-window");
     if (!windowNode) return;
+    const card = img.closest(".photo-slot");
+    card?.removeAttribute("data-photo");
+    card?.classList.add("is-placeholder");
     img.remove();
     const placeholder = document.createElement("span");
     placeholder.className = "photo-placeholder-note";
