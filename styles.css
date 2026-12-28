@@ -237,3 +237,38 @@ body:not(.is-open){overflow:hidden}body:not(.is-open) .site-header,body:not(.is-
 @media(prefers-reduced-motion:reduce){
   .gift-open-button,.gift-open-button:after,.opening-foot:after{animation:none!important}
 }
+
+
+/* A visible invitation to keep scrolling into the photo memories */
+.gallery-scroll-cue{
+  width:max-content;max-width:100%;margin:24px auto 34px;
+  display:flex;align-items:center;justify-content:center;gap:13px;
+  color:#986d68;text-decoration:none;font-size:9px;font-weight:700;
+  letter-spacing:.2em;text-align:center;
+}
+.gallery-scroll-cue:hover{color:#754b50}
+.scroll-cue-line{display:block;width:34px;height:1px;background:#c9a69a}
+.scroll-cue-arrow{
+  display:grid;place-items:center;width:27px;height:27px;border:1px solid #d8b9ad;
+  border-radius:50%;font-size:17px;line-height:1;
+  animation:galleryScrollNudge 1.5s ease-in-out infinite;
+}
+@keyframes galleryScrollNudge{
+  0%,100%{transform:translateY(-2px);box-shadow:0 0 0 0 #b77e8230}
+  50%{transform:translateY(4px);box-shadow:0 0 0 6px #b77e8200}
+}
+.gallery-signoff{
+  display:flex;align-items:center;justify-content:center;gap:13px;
+  margin:46px auto 12px;padding:22px 14px 8px;
+  color:#895e61;font-family:var(--script);font-size:clamp(25px,3.4vw,36px);
+  letter-spacing:.01em;text-align:center;
+}
+.gallery-signoff>span:first-child,.gallery-signoff>span:last-child{
+  color:#b67c80;font-family:var(--serif);font-size:16px
+}
+@media(max-width:600px){
+  .gallery-scroll-cue{font-size:8px;letter-spacing:.13em;gap:9px;margin:20px auto 26px}
+  .scroll-cue-line{width:18px}
+  .gallery-signoff{gap:8px;margin-top:32px;font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){.scroll-cue-arrow{animation:none}}
