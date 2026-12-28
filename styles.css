@@ -447,7 +447,7 @@ body:not(.is-open){overflow:hidden}body:not(.is-open) .site-header,body:not(.is-
 
 
 /* Natural page turn: the next letter is already underneath the old sheet. */
-.paper-inner{position:relative;transform:none!important;filter:none!important;overflow:visible}
+.paper-inner:not(.page-turn-sheet){position:relative;transform:none;filter:none;overflow:visible}
 .paper-inner:after{display:none!important}
 .page-turn-sheet{
   position:absolute;inset:0;z-index:8;margin:0;
