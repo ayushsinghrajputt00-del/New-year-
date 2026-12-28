@@ -147,3 +147,93 @@ body:not(.is-open){overflow:hidden}body:not(.is-open) .site-header,body:not(.is-
   .opening-frame{inset:25px}
 }
 @media(prefers-reduced-motion:reduce){.opening-content,.opening-spark,.gift-open-button{animation:none!important}}
+
+
+/* Interaction clarity + hand-crafted keepsake polish */
+.opening-foot{display:flex;align-items:center;justify-content:center;gap:8px}
+.opening-foot:after{content:"↓";display:inline-block;font-size:16px;color:#a85f68;animation:tapNudge 1.25s ease-in-out infinite}
+@keyframes tapNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.gift-open-button{position:relative;isolation:isolate;animation:giftBreathe 2.8s ease-in-out infinite}
+.gift-open-button:after{content:"";position:absolute;inset:-17px;border:1px solid #b77e824d;border-radius:8px;animation:giftHalo 2.8s ease-out infinite;pointer-events:none}
+@keyframes giftBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.035)}}
+@keyframes giftHalo{0%{transform:scale(.9);opacity:.65}100%{transform:scale(1.22);opacity:0}}
+/* The original SVG uses translate() on each flower group. Animate opacity/rotation,
+   never CSS transform, so the flower coordinates remain intact. */
+.flower{animation:bloomIn 1.6s ease both,flowerSway 6s ease-in-out infinite}
+@keyframes bloomIn{0%{opacity:0}100%{opacity:1}}
+@keyframes flowerSway{0%,100%{rotate:0deg}50%{rotate:2deg}}
+.bouquet-stage{width:100%;min-width:0;min-height:570px;overflow:visible}
+.bouquet{width:min(100%,510px);max-height:570px;overflow:visible}
+.bouquet-glow{width:min(78%,390px);height:auto;aspect-ratio:1}
+.bouquet-tag{right:0;bottom:12px;white-space:nowrap}
+.floating-petal{text-shadow:0 4px 12px #9e737333}
+/* Each letter should look like a different little keepsake, not seven copies. */
+.letters-section .section-heading>p:last-child{font-size:13px;color:#856f68}
+.letter-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}
+.letter-card{
+  min-height:286px;padding:26px 22px 24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#fffdf9,#f8f0e8);
+  border:1px solid #d9c5b8;
+  box-shadow:0 10px 22px #72544a0c;
+}
+.letter-card:before{inset:9px;border:1px solid #eadbd0}
+.letter-card:after{content:"";position:absolute;inset:15px 15px auto;height:2px;background:linear-gradient(90deg,transparent,#d8b8a8,transparent);opacity:.7}
+.letter-number{position:relative;z-index:1;font-size:10px;letter-spacing:.24em}
+.envelope-art{
+  width:116px;height:78px;margin:22px auto 20px;
+  background:linear-gradient(145deg,#ead5c7,#d9b8aa);
+  border:1px solid #cba99a;box-shadow:0 9px 15px #7254491b;
+  overflow:visible;isolation:isolate;
+}
+.envelope-art:before{
+  inset:0;z-index:1;
+  background:linear-gradient(145deg,transparent 49%,#c99f91 50%,transparent 52%),linear-gradient(215deg,transparent 49%,#d5b2a5 50%,transparent 52%);
+}
+.envelope-art:after{
+  content:"";position:absolute;z-index:0;left:0;right:0;bottom:-1px;height:55%;
+  background:linear-gradient(150deg,#f2e2d7 0 49%,transparent 50%),linear-gradient(210deg,#e7d1c4 0 49%,transparent 50%);
+}
+.envelope-flap{border-left:58px solid transparent;border-right:58px solid transparent;border-top:43px solid #d3b1a3;z-index:3}
+.envelope-seal{
+  top:34px;width:25px;height:25px;display:grid;place-items:center;
+  border-radius:50%;background:#a9676c;color:#fff4ed;font-size:15px;
+  box-shadow:0 2px 5px #70414835;z-index:4;
+}
+.letter-card h3{font-size:19px;line-height:1.35;max-width:245px;margin:0 0 13px}
+.letter-open-hint{font-size:10px;letter-spacing:.16em;color:#965b62;font-weight:700}
+.letter-card:nth-child(2) .envelope-art{background:linear-gradient(145deg,#e6d8c3,#c9b49a);border-color:#c4ac91}
+.letter-card:nth-child(2) .envelope-flap{border-top-color:#cbb797}
+.letter-card:nth-child(2) .envelope-seal{background:#7d8068}
+.letter-card:nth-child(3) .envelope-art{background:linear-gradient(145deg,#f0d9d8,#d9afb0);border-color:#d5a7a8}
+.letter-card:nth-child(3) .envelope-flap{border-top-color:#d9afb0}
+.letter-card:nth-child(3) .envelope-seal{background:#a85f68}
+.letter-card:nth-child(4) .envelope-art{background:linear-gradient(145deg,#e7d8ce,#c6a99b);border-color:#c8a99c}
+.letter-card:nth-child(4) .envelope-flap{border-top-color:#c9a99a}
+.letter-card:nth-child(4) .envelope-seal{background:#8b6d62}
+.letter-card:nth-child(5) .envelope-art{background:linear-gradient(145deg,#e5e4d5,#bdc3a9);border-color:#b8bd9f}
+.letter-card:nth-child(5) .envelope-flap{border-top-color:#c1c5ad}
+.letter-card:nth-child(5) .envelope-seal{background:#74816b}
+.letter-card:nth-child(6) .envelope-art{background:linear-gradient(145deg,#eadcc8,#d1b99b);border-color:#cfb596}
+.letter-card:nth-child(6) .envelope-flap{border-top-color:#d0b89b}
+.letter-card:nth-child(6) .envelope-seal{background:#a77d56}
+.letter-card:nth-child(7) .envelope-art{background:linear-gradient(145deg,#ead4d4,#cda4a8);border-color:#c99da0}
+.letter-card:nth-child(7) .envelope-flap{border-top-color:#cda4a8}
+.letter-card:nth-child(7) .envelope-seal{background:#94545e}
+.letter-card:hover .envelope-art{transform:translateY(-7px) rotate(-2deg)}
+.letter-card:hover .envelope-seal{opacity:1;transform:translateX(-50%) scale(1.12)}
+@media(max-width:900px){
+  .letter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .bouquet-stage{min-height:480px}
+}
+@media(max-width:600px){
+  .bouquet-stage{min-height:390px;margin-top:8px}
+  .bouquet{width:min(100%,390px)}
+  .letter-grid{grid-template-columns:1fr;gap:18px}
+  .letter-card{min-height:245px}
+  .envelope-art{width:108px;height:72px}
+  .envelope-flap{border-left-width:54px;border-right-width:54px;border-top-width:39px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gift-open-button,.gift-open-button:after,.opening-foot:after{animation:none!important}
+}
