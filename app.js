@@ -38,12 +38,16 @@ const letters = [
     "Aur haan, tumhara ghuchduu kahin nahi jaa raha. ❤️",
     "I really want us to make it, meri Tanvi."
   ]},
-  { title: "Things I want to do with you", paragraphs: [
-    "Meri cutu,",
-    "Mujhe tumhare saath aur milna hai, ghoomna hai, kuch khana hai, tumhari bakbak sunni hai aur tumhe pareshan karna hai.",
-    "I want more of those simple little moments with you.",
-    "Aur haan, kabhi mujhe bhi tumhe chedne diya kar, har baar tum hi kyun jeetti ho? 😂",
-    "Can't wait to make more memories with you. ❤️"
+  { title: "Little things, with you", paragraphs: [
+    "Meri cutu, ❤️",
+    "Pata hai, mujhe tumhare saath koi extraordinary life nahi chahiye. Mujhe toh bas tumhare saath ordinary se ordinary moments bhi special banane hain.",
+    "Kabhi bina kisi plan ke ghoomne jaana, random jagah par kuch khaana, long walks par jaana aur raaste bhar tumhari bakbak sunna.",
+    "Kabhi tumhare saath sunsets dekhne hain, baarish mein bheegna hai, naye places explore karne hain aur kuch aisi memories banani hain jinhe yaad karke hum saalon baad bhi has sakein.",
+    "Mujhe tumhare saath festivals celebrate karne hain, chhoti-chhoti achievements par khush hona hai, silly arguments karne hain aur phir ek doosre ko manaana bhi hai.",
+    "I want to experience life with you, not just its beautiful moments but its ordinary, messy and unexpected ones too.",
+    "Aur haan, tumhe pareshan karna toh lifetime subscription mein included hai. 😂",
+    "I don't just want more days with you. I want more memories in every day we get together.",
+    "Love you, shona ❤️"
   ]},
   { title: "One last thing", paragraphs: [
     "Meri Tanvi,",
