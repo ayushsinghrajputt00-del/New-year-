@@ -176,8 +176,15 @@ openGiftButton.addEventListener("click", () => {
   document.body.classList.add("is-open");
   openingScreen.classList.add("is-leaving");
   window.setTimeout(() => openingScreen.remove(), 950);
-  const spotifyFrame = document.getElementById("spotify-hidden-player");
-  if (spotifyFrame && !spotifyFrame.src) spotifyFrame.src = "https://open.spotify.com/embed/track/6vvmNrkVZuUHONengOhHRW?utm_source=generator&autoplay=1";
+  const spotifyFrame = document.getElementById("spotify-player");
+  if (spotifyFrame) {
+    const playerUrl = new URL("https://open.spotify.com/embed/track/6vvmNrkVZuUHONengOhHRW");
+    playerUrl.searchParams.set("utm_source", "generator");
+    playerUrl.searchParams.set("theme", "0");
+    playerUrl.searchParams.set("autoplay", "1");
+    spotifyFrame.src = playerUrl.toString();
+    document.getElementById("song-player")?.classList.add("song-player-visible");
+  }
 });
 
 const photoViewer = document.getElementById("photo-viewer");
