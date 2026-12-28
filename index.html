@@ -121,7 +121,15 @@
     </div>
   </dialog>
 
-  <dialog id="photo-viewer" class="photo-viewer"><button class="viewer-close" type="button" aria-label="Close photo">×</button><img id="viewer-image" alt="A memory together"></dialog>
+  <dialog id="photo-viewer" class="photo-viewer" aria-label="Photo memories">
+    <button class="viewer-close" type="button" aria-label="Close photo">×</button>
+    <button id="viewer-prev" class="viewer-nav viewer-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="viewer-figure">
+      <img id="viewer-image" alt="A memory together">
+      <figcaption><span id="viewer-caption">A little memory together</span><span id="viewer-count">01 / 11</span></figcaption>
+    </figure>
+    <button id="viewer-next" class="viewer-nav viewer-next" type="button" aria-label="Next photo">›</button>
+  </dialog>
   <script src="/app.js" defer></script>
 </body>
 </html>
