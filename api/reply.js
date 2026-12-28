@@ -30,6 +30,7 @@ export default async function handler(req, res) {
     });
     const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok || result.success === "false" || result.success === false) {
+      console.error("FormSubmit rejected reply:", upstream.status, result);
       return res.status(502).json({ success: false, message: "The email service did not accept the reply." });
     }
     return res.status(200).json({ success: true });
