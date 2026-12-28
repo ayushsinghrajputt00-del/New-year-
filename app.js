@@ -176,14 +176,12 @@ openGiftButton.addEventListener("click", () => {
   document.body.classList.add("is-open");
   openingScreen.classList.add("is-leaving");
   window.setTimeout(() => openingScreen.remove(), 950);
-  const spotifyFrame = document.getElementById("spotify-player");
-  if (spotifyFrame) {
-    const playerUrl = new URL("https://open.spotify.com/embed/track/6vvmNrkVZuUHONengOhHRW");
-    playerUrl.searchParams.set("utm_source", "generator");
-    playerUrl.searchParams.set("theme", "0");
-    playerUrl.searchParams.set("autoplay", "1");
-    spotifyFrame.src = playerUrl.toString();
-    document.getElementById("song-player")?.classList.add("song-player-visible");
+  const song = document.getElementById("our-song");
+  if (song) {
+    song.currentTime = 0;
+    song.play().catch((error) => {
+      console.warn("The local song could not start:", error);
+    });
   }
 });
 
