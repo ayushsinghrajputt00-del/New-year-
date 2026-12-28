@@ -216,13 +216,20 @@ if (replyForm) {
     sendButton.textContent = "Sending…";
     status.textContent = "";
     try {
-      const response = await fetch("/api/reply", {
+      const response = await fetch("https://formsubmit.co/ajax/649f9af3b70eb9dfc08ff0e3782b7683", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: String(payload.name || "Tanvi").trim().slice(0, 60),
+          message: String(payload.message || "").trim().slice(0, 3000),
+          _subject: `A reply from Tanvi · ${String(payload.letter || "A little letter").slice(0, 120)}`,
+          _template: "table",
+          _captcha: "false",
+          _honey: String(payload._honey || "")
+        })
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Could not send your reply.");
+      if (!response.ok || (result.success !== "true" && result.success !== true)) throw new Error(result.message || "Could not send your reply.");
       replyForm.reset();
       status.textContent = "Your little note has been sent. ❤️";
       replyWrap.hidden = true;
