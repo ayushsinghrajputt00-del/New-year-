@@ -89,17 +89,17 @@ function renderLetters() {
 
 function renderGallery() {
   const memories = [
-    { src: "/assets/memories/1000121042.webp", alt: "Tumhare saath, har jagah meri favourite jagah ban jaati hai.", shape: "portrait" },
-    { src: "/assets/memories/1000121043.webp", alt: "Dhoop achhi thi, par tum usse bhi zyada.", shape: "portrait" },
-    { src: "/assets/memories/1000121044.webp", alt: "Bas yunhi paas rehna hai, bina kisi wajah ke.", shape: "wide" },
-    { src: "/assets/memories/1000121045.webp", alt: "Meri favourite memories wahi hain, jahan tum ho.", shape: "wide" },
-    { src: "/assets/memories/1000121046.webp", alt: "Ek tasveer, aur chehre par apne aap smile.", shape: "portrait" },
-    { src: "/assets/memories/1000121047.webp", alt: "Tumhare saath ki chhoti outings bhi special hain.", shape: "wide" },
-    { src: "/assets/memories/Snapchat-1859313234.jpg", alt: "Kuch pal chhote hote hain, par dil mein reh jaate hain.", shape: "portrait" },
-    { src: "/assets/memories/Snapchat-416010086 (1).jpg", alt: "Is moment ko phir se jeene ka mann karta hai.", shape: "wide" },
-    { src: "/assets/memories/Snapchat-537170243.jpg", alt: "Tum ho toh simple moments bhi yaadgaar hain.", shape: "portrait" },
-    { src: "/assets/memories/Snapchat-7707771.jpg", alt: "Yeh wali memory hamesha sambhaal ke rakhni hai.", shape: "portrait" },
-    { src: "/assets/memories/snap_1707587909727.jpeg", alt: "Aur aise hi, dheere-dheere humari kahaani banti rahe.", shape: "wide" }
+    { src: "/assets/memories/1000121042.webp", alt: "Meri favourite jagah: tum.", shape: "portrait" },
+    { src: "/assets/memories/1000121043.webp", alt: "Tumse pyaari dhoop nahi.", shape: "portrait" },
+    { src: "/assets/memories/1000121044.webp", alt: "Bas tum aur main.", shape: "wide" },
+    { src: "/assets/memories/1000121045.webp", alt: "Har yaad mein tum.", shape: "wide" },
+    { src: "/assets/memories/1000121046.webp", alt: "Ek photo, hazaar smiles.", shape: "portrait" },
+    { src: "/assets/memories/1000121047.webp", alt: "Chhoti outing, badi yaad.", shape: "wide" },
+    { src: "/assets/memories/Snapchat-1859313234.jpg", alt: "Dil ke kareeb ek pal.", shape: "portrait" },
+    { src: "/assets/memories/Snapchat-416010086 (1).jpg", alt: "Kaash yeh pal laut aaye.", shape: "wide" },
+    { src: "/assets/memories/Snapchat-537170243.jpg", alt: "Tum ho, toh sab khaas.", shape: "portrait" },
+    { src: "/assets/memories/Snapchat-7707771.jpg", alt: "Is pal ko sambhaalna hai.", shape: "portrait" },
+    { src: "/assets/memories/snap_1707587909727.jpeg", alt: "Aise hi saath rehna.", shape: "wide" }
   ];
   galleryGrid.innerHTML = memories.map((memory, index) => `
     <button class="photo-slot photo-${memory.shape}" type="button" data-photo="${memory.src}" aria-label="Open memory ${index + 1}" style="--tilt:${[-2,1.7,-1.2,2,-1.8,1.2][index]}deg">
