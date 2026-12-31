@@ -327,34 +327,40 @@ if (replyForm) {
     const status = document.getElementById("reply-status");
     const formData = new FormData(replyForm);
     const payload = Object.fromEntries(formData.entries());
-    if (!String(payload.message || "").trim()) {
+    const message = String(payload.message || "").trim();
+
+    if (!message) {
       status.textContent = "Write a little something before sending. ♡";
       return;
     }
+
     sendButton.disabled = true;
     sendButton.textContent = "Sending…";
     status.textContent = "";
+
     try {
-      const response = await fetch("https://formsubmit.co/ajax/649f9af3b70eb9dfc08ff0e3782b7683", {
+      const response = await fetch("/api/reply", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           name: String(payload.name || "Tanvi").trim().slice(0, 60),
-          message: String(payload.message || "").trim().slice(0, 3000),
-          _subject: `A reply from Tanvi · ${String(payload.letter || "A little letter").slice(0, 120)}`,
-          _template: "table",
-          _captcha: "false",
+          message: message.slice(0, 3000),
+          letter: String(payload.letter || "A little letter").slice(0, 120),
           _honey: String(payload._honey || "")
         })
       });
-      const result = await response.json();
-      if (!response.ok || (result.success !== "true" && result.success !== true)) throw new Error(result.message || "Could not send your reply.");
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || `Reply could not be sent (HTTP ${response.status}). Please try again.`);
+      }
+
       replyForm.reset();
       status.textContent = "Your little note has been sent. ❤️";
       replyWrap.hidden = true;
       replyToggle.setAttribute("aria-expanded", "false");
     } catch (error) {
-      status.textContent = "Your reply couldn't be sent just now. Please try again in a little while.";
+      status.textContent = error.message || "Couldn't send your reply. Please check your connection and try again.";
       console.error("Reply submission failed:", error);
     } finally {
       sendButton.disabled = false;
